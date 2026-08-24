@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <title>TruthLens Dashboard</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>TruthLens Dashboard</h1>
+
+        <p>Dataset Analysis Results</p>
+
+        <div class="result">
+
+            <h2>📊 Dataset Overview</h2>
+
+            <p><strong>Rows:</strong> {{ rows }}</p>
+
+            <p><strong>Columns:</strong> {{ columns }}</p>
+
+            <p><strong>Missing Values:</strong> {{ missing }}</p>
+
+            <p><strong>Duplicate Rows:</strong> {{ duplicates }}</p>
+
+        </div>
+
+        {% if missing > 0 %}
+            <h3>⚠️ Missing data detected</h3>
+        {% else %}
+            <h3>✅ No missing data detected</h3>
+        {% endif %}
+
+        {% if duplicates > 0 %}
+            <h3>⚠️ Duplicate records detected</h3>
+        {% else %}
+            <h3>✅ No duplicate records detected</h3>
+        {% endif %}
+
+    </div>
+
+</body>
+
+</html>

@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>TruthLens</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>TruthLens</h1>
+
+        <p>Can we trust this data?</p>
+
+        <form action="/analyze" method="POST" enctype="multipart/form-data">
+
+            <input type="file"
+                   name="dataset"
+                   accept=".csv"
+                   required>
+
+            <br><br>
+
+            <button type="submit">
+                Analyze Dataset
+            </button>
+
+        </form>
+
+    </div>
+
+</body>
+
+</html>
